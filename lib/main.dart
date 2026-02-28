@@ -3,13 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:questionnaire_app/core/utils/shared_preferences/shared_preference.dart';
+import 'package:questionnaire_app/services/local_service/local_db_helper.dart';
+import 'package:questionnaire_app/services/local_service/local_storage_service.dart';
 import 'package:toastification/toastification.dart';
-
+import 'controllers/auth_controller.dart';
+import 'controllers/home_controller.dart';
+import 'controllers/profile_controller.dart';
+import 'controllers/questionnaire_controller.dart';
 import 'core/constants/miscellaneous.dart';
-import 'core/di/bindings.dart';
 import 'core/routes/app_pages.dart';
 import 'core/utils/responsive_manager.dart';
-import 'data/local/local_db_helper.dart';
 import 'l10n/app_localizations.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -18,6 +21,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PrefUtils().init();
   await DBHelper.instance.initDB();
+  Get.put(LocalStorageService(), permanent: true);
+  Get.lazyPut(() => AuthController(), fenix: true);
+  Get.lazyPut(() => HomeController(), fenix: true);
+  Get.lazyPut(() => QuestionnaireController(), fenix: true);
+  Get.lazyPut(() => ProfileController(), fenix: true);
   runApp(MyApp());
 }
 
@@ -48,11 +56,9 @@ class MyApp extends StatelessWidget {
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             locale: const Locale('en'),
-            initialBinding: AppBindings(),
             home: child,
           );
         },
-        // child: const HomePage(title: 'First Method'),
       ),
     );
   }

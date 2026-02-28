@@ -36,7 +36,7 @@ class ApiService {
       ..receiveTimeout = const Duration(minutes: 5)
       ..sendTimeout = const Duration(minutes: 5);
       // ..headers = {
-      //   "Content-Type": isMultipartData ? "multipart/form-data" : "application/json",
+      //   "Content-Type": isMultipartData ? "multipart/form-services" : "application/json",
       //   "Accept": "application/json",
       //   "Authorization": "",
       // };

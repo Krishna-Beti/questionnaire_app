@@ -15,7 +15,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiveTimeoutError => 'The server took too long to respond. Please try again.';
 
   @override
-  String get sendTimeoutError => 'Sending data took too long. Please try again.';
+  String get sendTimeoutError => 'Sending services took too long. Please try again.';
 
   @override
   String get badResponseError => 'The server returned an invalid response.';

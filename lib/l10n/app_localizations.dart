@@ -108,7 +108,7 @@ abstract class AppLocalizations {
   /// No description provided for @sendTimeoutError.
   ///
   /// In en, this message translates to:
-  /// **'Sending data took too long. Please try again.'**
+  /// **'Sending services took too long. Please try again.'**
   String get sendTimeoutError;
 
   /// No description provided for @badResponseError.

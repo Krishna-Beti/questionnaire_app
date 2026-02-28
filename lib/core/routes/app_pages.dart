@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:questionnaire_app/core/di/bindings.dart';
 import 'package:questionnaire_app/views/auth/sign_in/sign_in_view.dart';
 import 'package:questionnaire_app/views/auth/sign_up/sign_up_view.dart';
 import 'package:questionnaire_app/views/home/home_view.dart';
@@ -29,7 +28,6 @@ class AppPages {
       name: AppRoutes.signIn,
       page: () => const SignInView(),
       transition: Transition.fadeIn,
-      binding: AuthBinding(),
       transitionDuration: const Duration(milliseconds: 300),
     ),
 
@@ -38,7 +36,6 @@ class AppPages {
       name: AppRoutes.signUp,
       page: () => const SignUpView(),
       transition: Transition.rightToLeft,
-      binding: AuthBinding(),
       transitionDuration: const Duration(milliseconds: 300),
     ),
 
@@ -47,7 +44,6 @@ class AppPages {
       name: AppRoutes.home,
       page: () => const HomeView(),
       transition: Transition.fadeIn,
-      binding: HomeBinding(),
       transitionDuration: const Duration(milliseconds: 350),
     ),
 
@@ -56,7 +52,6 @@ class AppPages {
       name: AppRoutes.questionnaire,
       page: () => const QuestionnaireView(),
       transition: Transition.downToUp,
-      binding: QuestionnaireBinding(),
       transitionDuration: const Duration(milliseconds: 350),
     ),
 
@@ -65,7 +60,6 @@ class AppPages {
       name: AppRoutes.profile,
       page: () => const ProfileView(),
       transition: Transition.rightToLeft,
-      binding: ProfileBinding(),
       transitionDuration: const Duration(milliseconds: 300),
     ),
   ];

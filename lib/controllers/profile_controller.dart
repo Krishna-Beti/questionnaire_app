@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:questionnaire_app/core/routes/app_routes.dart';
 import 'package:questionnaire_app/core/utils/shared_preferences/shared_preference.dart';
-import 'package:questionnaire_app/data/local/local_storage_service.dart';
+import 'package:questionnaire_app/services/local_service/local_storage_service.dart';
 import 'package:questionnaire_app/models/submission_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
